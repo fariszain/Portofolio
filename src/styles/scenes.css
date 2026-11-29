@@ -37,7 +37,8 @@
   .bridge {
     --hero-h: 160svh;
     z-index: 1;
-    height: calc(var(--hero-h) + 200svh);
+    /* +100svh: the last screen is covered by About as it slides up. */
+    height: calc(var(--hero-h) + 300svh);
     margin-top: calc(-1 * var(--hero-h));
   }
 }
@@ -139,6 +140,16 @@
   overflow: clip;
   color: var(--text);
   background: var(--steel-deep);
+}
+
+/* About slides up over the last screen of the pinned bridge. The iris has
+   just filled that screen with the same colour, so the About scene simply
+   rises into place: no blank screen in between (see Bridge.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .about {
+    z-index: 2;
+    margin-top: -100svh;
+  }
 }
 
 .about-grid {

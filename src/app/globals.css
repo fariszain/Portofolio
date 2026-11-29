@@ -3,7 +3,7 @@
 @import "../styles/work.css";
 @import "../styles/awards-journey.css";
 @import "../styles/credits.css";
-/* dev: next dev only re-reads the imports above when this file's text changes. rev 32 */
+/* dev: next dev only re-reads the imports above when this file's text changes. rev 36 *
 
 /* Palette A: cinema red on black, with cream for the light scenes
    (see references/PALET.md for the ratios).
@@ -313,10 +313,23 @@ body::after {
   width: 10rem;
 }
 
-/* Phones: what matters first sits highest, clear of the figure's head. */
+/* Phones and tablets: a poster. The name on top, the tagline and button
+   under it across the width, and the figure large and centred at the
+   bottom in front of a centred slab, below the button. The typed credits
+   are left out here: the header already names Faris. */
 @media (max-width: 63.99rem) {
+  .hero-pin {
+    font-size: min(34vw, 18svh);
+  }
+
+  .hero-copy {
+    width: auto;
+    right: var(--gutter);
+  }
+
   .hero-tagline {
     order: 1;
+    max-width: 22ch;
   }
 
   .hero-action {
@@ -324,8 +337,27 @@ body::after {
   }
 
   .hero-credits {
-    order: 3;
-    margin-top: 0.5rem;
+    display: none;
+  }
+
+  .hero-slab-wrap {
+    right: auto;
+    left: 30vw;
+    width: 40vw;
+    height: 44svh;
+  }
+
+  .hero-glow {
+    right: auto;
+    left: calc(50% - 1.2em);
+  }
+
+  /* The person stands left of the cutout's centre: nudge it right so the
+     head lines up with the slab. */
+  .hero-figure {
+    right: auto;
+    left: calc(50% - min(50vw, 21.5svh) + 9vw);
+    width: min(100vw, 43svh);
   }
 }
 

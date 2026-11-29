@@ -187,7 +187,8 @@ function Ribbon({ items, progress, pointer, onReady }: Props) {
     const aspect = size.width / size.height;
     const fov = THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov);
     const fitH = FRAME_H / 0.62 / (2 * Math.tan(fov / 2));
-    const fitW = FRAME_W / 0.7 / aspect / (2 * Math.tan(fov / 2));
+    // Phones: the frame takes most of the width, so the strip fills the scene.
+    const fitW = FRAME_W / (aspect < 0.8 ? 0.9 : 0.7) / aspect / (2 * Math.tan(fov / 2));
     const distance = Math.max(fitH, fitW);
     const p = pointer.current ?? { x: 0, y: 0 };
     const breathe = Math.sin(state.clock.elapsedTime * 0.5) * 0.08;

@@ -401,3 +401,16 @@ Open question to Faris: keep or remove the Process ("How I work") section.
 - Verified on a production build (`next start`). `/id#work`, scrolled to 2500 and reloaded, comes back at scrollY 0 with the URL `/id`, and `data-intro` is "play". `npm run build` passes.
 - Round 24b: during the prologue, moving the mouse took the projector spot over entirely (k → 1), so the scripted path was hidden and the intro looked stuck at the cursor. Now the pointer only pulls the spot 20% of the way toward it (k → 0.2), and the name → face → lights path always plays.
 - Round 24c: Faris wants the mouse to have no effect during the prologue. The torch handler is removed (`onTorch`, `hx/hy/k`), so the spot follows only the timeline. The skip inputs (click, key, wheel, touch) stay.
+
+## Round 25: Bridge sentence tidied
+
+- `.bridge-line` gets `text-wrap: balance`. EN now reads "From the first sketch to / the live server, I build / the whole web product." with no short last line and no line ending on "the".
+- `.bridge-pin` padding: 4.5rem at the top (the slate), and at the bottom the black strip's own height. The sentence is centred in the red between the two.
+- Verified on a production build at 1920x932 (EN, ID) and at 360x740.
+- Round 25b: Faris preferred the original, so the bridge changes are reverted (no `text-wrap: balance`, padding back to `0 var(--gutter) 6rem`).
+
+## Round 26: phone pass
+
+- Hero on phones and tablets (`globals.css`, below 64rem) is now a poster. The name is a little smaller (`min(34vw, 18svh)`) with the tagline and button under it across the width. The figure is large and centred at the bottom, in front of a centred slab (40vw by 44svh) that starts below the button; the figure is nudged right so the head lines up with the slab. The typed credits are hidden here, since the header names Faris. Checked at 390x844, 360x740 and 768x1024.
+- No blank screen after the iris (all widths, motion only). The bridge is one screen taller (`+300svh`) and its timeline ends one screen before the pin does (`end: bottom-=innerHeight`). About (`z-index: 2; margin-top: -100svh`) slides up over that last screen, which the iris has just filled with the same colour.
+- Journey ribbon on phones (aspect < 0.8): the frame fits 90% of the width instead of 70%.

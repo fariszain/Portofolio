@@ -72,7 +72,9 @@ export function Bridge({ slate, line, roles }: Props) {
                 const offset = hero ? Math.max(0, hero.offsetHeight - window.innerHeight) : 0;
                 return `top+=${offset} top`;
               },
-              end: "bottom bottom",
+              // Done one screen before the pin ends: About slides over that
+              // last screen (see .about in scenes.css).
+              end: () => `bottom-=${window.innerHeight} bottom`,
               scrub: true,
             },
           })
