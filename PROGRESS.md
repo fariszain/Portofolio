@@ -392,3 +392,11 @@ Open question to Faris: keep or remove the Process ("How I work") section.
 - Round 23f ("kaku"): the cloth is more natural now. Pleats are uneven (warped x) and lean as they fall. The top is held and the hem hangs freer. A breeze moves across in slow travelling waves, and the pleat depth swells with it. The pointer push is a little wider.
 - Round 23g ("kayak cuma png"): the curtain is lit by a moving stage spotlight (`uLight`). It follows the pointer over the cloth and otherwise sweeps slowly from side to side, with a light pool and a velvet glint on the ridges. The breeze is quicker and a little larger.
 - Round 23h: no motion of its own any more (breeze, light sweep and `uTime` removed). The curtain hangs still and moves only with the pointer. The pleats near it are dragged by its sideways speed (`uDrag`, easing back), the cloth dents under it, and the spotlight follows it, resting above centre without a pointer. Verified: two idle frames 2 s apart are pixel-identical, and hovering shifts the pleats and the light.
+
+## Round 24: live at https://fariszain.vercel.app; refresh behaviour
+
+- The site URL was already `https://fariszain.vercel.app` in `site.ts`; the TODO is removed.
+- The prologue now plays on every full load, in production too (the per-session `sessionStorage` flag is removed). It still does not replay on client navigation (language switch) or with reduced motion.
+- A refresh always starts at the top. The inline head script sets `history.scrollRestoration = "manual"`, drops a leftover `#section` from the URL and scrolls to 0.
+- Verified on a production build (`next start`). `/id#work`, scrolled to 2500 and reloaded, comes back at scrollY 0 with the URL `/id`, and `data-intro` is "play". `npm run build` passes.
+- Round 24b: during the prologue, moving the mouse took the projector spot over entirely (k → 1), so the scripted path was hidden and the intro looked stuck at the cursor. Now the pointer only pulls the spot 20% of the way toward it (k → 0.2), and the name → face → lights path always plays.

@@ -8,7 +8,6 @@ import type { Locale } from "@/i18n/config";
 export const site = {
   name: "Faris Zain As-Shadiq",
   shortName: "Faris Zain",
-  // TODO(faris): confirm the final Vercel URL (or custom domain) before release.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fariszain.vercel.app",
   location: "Banda Aceh, Indonesia",
   /** Copyright year in the footer. A constant: the page is prerendered. */

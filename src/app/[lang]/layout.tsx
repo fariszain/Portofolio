@@ -32,15 +32,13 @@ const plexMono = IBM_Plex_Mono({
 });
 
 /**
- * Runs before first paint. Marks the document so CSS can hold the hero in
- * the dark while the prologue is about to play. In production that is the
- * first visit of a session; in development it is every full page load, so
- * the prologue is easy to review. Never with reduced motion. Keep the key
- * and the rule in sync with `components/sections/Hero.tsx`.
+ * Runs before first paint. A full load (a refresh included) always starts
+ * at the top, where the prologue plays: the browser's own scroll restore is
+ * turned off and a leftover #section in the URL is dropped. It also marks the document so CSS can hold the hero in the
+ * dark while the prologue is about to play (never with reduced motion).
+ * Keep the rule in sync with `components/sections/Hero.tsx`.
  */
-const introCondition =
-  process.env.NODE_ENV === "development" ? "" : '!sessionStorage.getItem("fz-intro-seen")&&';
-const introScript = `(function(){try{if(${introCondition}!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
+const introScript = `(function(){try{if("scrollRestoration" in history)history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

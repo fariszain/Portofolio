@@ -6,11 +6,11 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { MEDIA } from "@/lib/motion";
 
-/** Session flag: in production the prologue plays once per browser session. */
-const INTRO_KEY = "fz-intro-seen";
-/** In development it plays on every full page load, so it is easy to review. */
-const DEV = process.env.NODE_ENV === "development";
-/** Survives client-side navigation (language switch), resets on a full load. */
+/**
+ * The prologue plays on every full page load (a refresh included), never on
+ * client-side navigation such as the language switch: this flag survives
+ * that navigation and resets on a full load.
+ */
 let playedThisLoad = false;
 
 type Props = {
@@ -146,14 +146,8 @@ export function Hero({
       });
 
       // --- Prologue: projector spot, then the lights come on -----------------
-      let seen = true;
-      try {
-        seen = !DEV && sessionStorage.getItem(INTRO_KEY) === "1";
-      } catch {
-        // Storage blocked: skip the prologue rather than replay it every load.
-      }
       const reduced = window.matchMedia(MEDIA.reduced).matches;
-      const play = Boolean(cover) && !reduced && !seen && !playedThisLoad;
+      const play = Boolean(cover) && !reduced && !playedThisLoad;
 
       let intro: gsap.core.Timeline | null = null;
       const skip = (event: Event) => {
@@ -187,8 +181,9 @@ export function Hero({
         const radius = gsap.utils.clamp(120, 240, Math.min(innerWidth, innerHeight) * 0.3);
         const flood = Math.hypot(innerWidth, innerHeight);
 
-        // x/y/r follow the timeline. hx/hy follow the pointer, and k blends
-        // from the automatic path (0) to the pointer (1) once it moves.
+        // x/y/r follow the timeline. hx/hy follow the pointer, and k is how
+        // far the spot leans toward it: a little, so the scripted path (the
+        // name, the face, then the lights) always plays out.
         const spot = { x: from.x, y: from.y, r: 0, hx: from.x, hy: from.y, k: 0 };
         const paint = () => {
           cover.style.setProperty("--sx", `${spot.x + (spot.hx - spot.x) * spot.k}px`);
@@ -198,11 +193,6 @@ export function Hero({
 
         const finish = () => {
           playedThisLoad = true;
-          try {
-            sessionStorage.setItem(INTRO_KEY, "1");
-          } catch {
-            // Nothing to do: the prologue simply replays next time.
-          }
           html.setAttribute("data-intro", "done");
           gsap.killTweensOf(spot);
           gsap.set(items, { clearProps: "opacity,transform" });
@@ -256,7 +246,7 @@ export function Hero({
           window.addEventListener(type, skip, { passive: true }),
         );
 
-        // With a mouse, the pointer is the projector spot.
+        // With a mouse, the pointer pulls the projector spot a little its way.
         if (window.matchMedia(MEDIA.finePointer).matches) {
           let taken = false;
           onTorch = (event: PointerEvent) => {
@@ -265,7 +255,7 @@ export function Hero({
               taken = true;
               spot.hx = event.clientX;
               spot.hy = event.clientY;
-              gsap.to(spot, { k: 1, duration: 0.4, ease: "power2.out", onUpdate: paint });
+              gsap.to(spot, { k: 0.2, duration: 0.6, ease: "power2.out", onUpdate: paint });
             }
             gsap.to(spot, {
               hx: event.clientX,
