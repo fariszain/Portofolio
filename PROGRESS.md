@@ -400,3 +400,4 @@ Open question to Faris: keep or remove the Process ("How I work") section.
 - A refresh always starts at the top. The inline head script sets `history.scrollRestoration = "manual"`, drops a leftover `#section` from the URL and scrolls to 0.
 - Verified on a production build (`next start`). `/id#work`, scrolled to 2500 and reloaded, comes back at scrollY 0 with the URL `/id`, and `data-intro` is "play". `npm run build` passes.
 - Round 24b: during the prologue, moving the mouse took the projector spot over entirely (k → 1), so the scripted path was hidden and the intro looked stuck at the cursor. Now the pointer only pulls the spot 20% of the way toward it (k → 0.2), and the name → face → lights path always plays.
+- Round 24c: Faris wants the mouse to have no effect during the prologue. The torch handler is removed (`onTorch`, `hx/hy/k`), so the spot follows only the timeline. The skip inputs (click, key, wheel, touch) stay.

@@ -31,8 +31,8 @@ type Props = {
  * and the cutout figure in front.
  *
  * Prologue (about 3.2 s, any input skips it): the screen is dark and a
- * projector spot finds the name, then the figure. With a mouse the pointer
- * is the spot. Then the lights come on: the slab rises, the dark lifts, the
+ * projector spot finds the name, then the figure (the pointer has no
+ * effect on it). Then the lights come on: the slab rises, the dark lifts, the
  * small items arrive and the credits type themselves out. The name and the
  * tagline stay in the document the whole time; only a cover hides them.
  *
@@ -157,10 +157,8 @@ export function Hero({
         intro?.progress(1);
       };
       const skipEvents = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
-      let onTorch: ((event: PointerEvent) => void) | null = null;
       const releaseInput = () => {
         skipEvents.forEach((type) => window.removeEventListener(type, skip));
-        if (onTorch) window.removeEventListener("pointermove", onTorch);
       };
       const introTargets = [slabWrap, cover, caret, ...coverText, ...chars].filter(Boolean);
 
@@ -181,13 +179,11 @@ export function Hero({
         const radius = gsap.utils.clamp(120, 240, Math.min(innerWidth, innerHeight) * 0.3);
         const flood = Math.hypot(innerWidth, innerHeight);
 
-        // x/y/r follow the timeline. hx/hy follow the pointer, and k is how
-        // far the spot leans toward it: a little, so the scripted path (the
-        // name, the face, then the lights) always plays out.
-        const spot = { x: from.x, y: from.y, r: 0, hx: from.x, hy: from.y, k: 0 };
+        // The spot follows the timeline only; the pointer has no effect.
+        const spot = { x: from.x, y: from.y, r: 0 };
         const paint = () => {
-          cover.style.setProperty("--sx", `${spot.x + (spot.hx - spot.x) * spot.k}px`);
-          cover.style.setProperty("--sy", `${spot.y + (spot.hy - spot.y) * spot.k}px`);
+          cover.style.setProperty("--sx", `${spot.x}px`);
+          cover.style.setProperty("--sy", `${spot.y}px`);
           cover.style.setProperty("--sr", `${spot.r}px`);
         };
 
@@ -245,29 +241,6 @@ export function Hero({
         skipEvents.forEach((type) =>
           window.addEventListener(type, skip, { passive: true }),
         );
-
-        // With a mouse, the pointer pulls the projector spot a little its way.
-        if (window.matchMedia(MEDIA.finePointer).matches) {
-          let taken = false;
-          onTorch = (event: PointerEvent) => {
-            if (event.pointerType !== "mouse") return;
-            if (!taken) {
-              taken = true;
-              spot.hx = event.clientX;
-              spot.hy = event.clientY;
-              gsap.to(spot, { k: 0.2, duration: 0.6, ease: "power2.out", onUpdate: paint });
-            }
-            gsap.to(spot, {
-              hx: event.clientX,
-              hy: event.clientY,
-              duration: 0.25,
-              ease: "power3.out",
-              overwrite: "auto",
-              onUpdate: paint,
-            });
-          };
-          window.addEventListener("pointermove", onTorch, { passive: true });
-        }
       }
 
       const playing = () => html.getAttribute("data-intro") === "play";
