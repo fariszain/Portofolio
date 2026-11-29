@@ -47,3 +47,10 @@ next-env.d.ts
 
 # claude code local settings
 .claude/settings.local.json
+
+# visual references from other sites (inspiration only, never publish)
+/references/
+/references.zip
+
+# Raw screenshots: they show the browser tabs and bookmarks
+/assets/source/screenshots/

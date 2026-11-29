@@ -1,10 +1,15 @@
 import { notFound } from "next/navigation";
 
 import { About } from "@/components/sections/About";
+import { Awards } from "@/components/sections/Awards";
+import { Bridge } from "@/components/sections/Bridge";
+import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
-import { Process } from "@/components/sections/Process";
-import { Marquee } from "@/components/ui/Marquee";
+import { Journey } from "@/components/sections/Journey";
+import { Toolbox } from "@/components/sections/Toolbox";
+import { Work } from "@/components/sections/Work";
 import { Portrait } from "@/components/ui/Portrait";
+import { SceneHud } from "@/components/ui/SceneHud";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -24,14 +29,39 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <Hero
           name={dict.hero.name}
           tagline={dict.hero.tagline}
-          location={dict.hero.location}
+          credits={dict.hero.credits}
           scrollLabel={dict.hero.scroll}
-          portrait={<Portrait alt={dict.about.portraitAlt} preload />}
+          ctaLabel={dict.hero.cta}
+          prologue={dict.hero.prologue}
+          portrait={
+            <Portrait alt={dict.about.portraitAlt} block={false} preload />
+          }
         />
-        <Marquee items={dict.hero.roles} />
+        <Bridge
+          slate={`${dict.scene.word} 02`}
+          line={dict.bridge.line}
+          roles={dict.hero.roles}
+        />
         <About copy={dict.about} />
-        <Process copy={dict.process} />
+        <Work copy={dict.work} sceneWord={dict.scene.word} />
+        <Awards copy={dict.awards} />
+        <Journey copy={dict.journey} />
+        <Toolbox copy={dict.toolbox} />
       </main>
+      <Contact
+        lang={lang}
+        copy={dict.contact}
+        footer={dict.footer}
+        nav={dict.nav}
+      />
+      <SceneHud
+        items={[
+          { id: "about", num: "03", name: dict.about.label },
+          { id: "awards", num: "05", name: dict.awards.label },
+          { id: "journey", num: "06", name: dict.journey.label },
+          { id: "toolbox", num: "06", name: dict.toolbox.label },
+        ]}
+      />
     </>
   );
 }

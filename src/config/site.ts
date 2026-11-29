@@ -11,6 +11,8 @@ export const site = {
   // TODO(faris): confirm the final Vercel URL (or custom domain) before release.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fariszain.vercel.app",
   location: "Banda Aceh, Indonesia",
+  /** Copyright year in the footer. A constant: the page is prerendered. */
+  year: 2026,
   links: {
     github: "https://github.com/fariszain",
     linkedin: "https://www.linkedin.com/in/fariszainasshadiq",

@@ -2,6 +2,7 @@
 
 import { Fragment, useRef } from "react";
 
+import { splitAccent, stripAccent } from "@/lib/accent";
 import { cn } from "@/lib/cn";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { EASE, MEDIA } from "@/lib/motion";
@@ -44,7 +45,8 @@ export function RevealText({
   start = "top 88%",
 }: Props) {
   const root = useRef<HTMLElement>(null);
-  const words = children.trim().split(/\s+/);
+  // Words marked with asterisks render in the accent face.
+  const words = splitAccent(children);
 
   useGSAP(
     () => {
@@ -117,20 +119,23 @@ export function RevealText({
       // The union of tag names shares no single ref type.
       ref={root as never}
       className={cn("reveal", className)}
-      aria-label={isChar ? children : undefined}
+      aria-label={isChar ? stripAccent(children) : undefined}
     >
       {words.map((word, index) => (
-        <Fragment key={`${word}-${index}`}>
-          <span className="reveal-mask" aria-hidden={isChar || undefined}>
+        <Fragment key={`${word.text}-${index}`}>
+          <span
+            className={cn("reveal-mask", word.accent && "accent")}
+            aria-hidden={isChar || undefined}
+          >
             {isChar ? (
-              Array.from(word).map((char, charIndex) => (
+              Array.from(word.text).map((char, charIndex) => (
                 <span key={charIndex} className="reveal-unit" data-reveal-unit>
                   {char}
                 </span>
               ))
             ) : (
               <span className="reveal-unit" data-reveal-unit>
-                {word}
+                {word.text}
               </span>
             )}
           </span>

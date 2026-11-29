@@ -1,0 +1,318 @@
+/* ---------------------------------------------------------------------------
+   Scenes after the hero. Tokens come from globals.css.
+   Spacing follows one token: --space (and its multiples).
+   ------------------------------------------------------------------------ */
+
+:root {
+  --space: clamp(1.25rem, 2.2vw, 2rem);
+  --scene-y: clamp(4.5rem, 9vw, 8rem);
+  /* Supporting text on steel scenes, tinted from the hue: 11:1 on #141B20. */
+  --steel-soft: #c9d5de;
+  /* Supporting text on red-dark scenes, tinted from the hue. */
+  --blood-soft: #ecc6c2;
+}
+
+/* Accent: a few key words inside large headings, in red. Same typeface as
+   the heading around it: the site uses three faces only. */
+.accent {
+  color: var(--accent-ink, var(--red-soft));
+}
+
+/* ---------------------------------------------------------------------------
+   02 Bridge: red screen, one sentence, iris into cream
+   ------------------------------------------------------------------------ */
+
+.bridge {
+  position: relative;
+  height: 100svh;
+  background: var(--red);
+  color: var(--cream);
+}
+
+/* The bridge starts at the very top of the page, under the hero (which
+   has a higher z-index). When the hero ends, it fades away on top of the
+   bridge's sentence, already in place: the red never stands empty. The
+   offset is the hero's own height (see .hero-track). */
+@media (prefers-reduced-motion: no-preference) {
+  .bridge {
+    --hero-h: 160svh;
+    z-index: 1;
+    height: calc(var(--hero-h) + 200svh);
+    margin-top: calc(-1 * var(--hero-h));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .bridge {
+    --hero-h: 140svh;
+  }
+}
+
+.bridge-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding: 0 var(--gutter) 6rem;
+  overflow: clip;
+}
+
+.bridge-slate {
+  position: absolute;
+  top: 1.5rem;
+  left: var(--gutter);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  background: var(--ink);
+}
+
+/* Large type only: cream on red is 4.2:1, fine above 24 px. */
+.bridge-line {
+  position: relative;
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8.6vw, 9.5rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.bridge-word {
+  display: inline-block;
+}
+
+.bridge-line .accent {
+  color: var(--ink);
+}
+
+/* A black title strip along the bottom of the red scene: cream words,
+   steel outlines, red marks. */
+.bridge-marquee {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-block: clamp(0.9rem, 1.8vw, 1.6rem);
+  border: 0;
+  color: var(--text);
+  background: var(--ink);
+}
+
+.bridge-marquee .marquee-run {
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
+}
+
+.bridge-marquee .marquee-outline {
+  -webkit-text-stroke: 1.5px var(--steel);
+}
+
+.bridge-marquee .marquee-mark {
+  width: 0.16em;
+  height: 0.16em;
+  background: var(--red);
+}
+
+.bridge-iris {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  background: var(--steel-deep);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  /* No will-change: at full size this circle would be a ~3400 px layer
+     kept in GPU memory for the whole visit. */
+}
+
+/* ---------------------------------------------------------------------------
+   03 About: the steel scene, the figure in front of a red slab
+   ------------------------------------------------------------------------ */
+
+.about {
+  position: relative;
+  min-height: 100svh;
+  padding: var(--scene-y) var(--gutter) 0;
+  overflow: clip;
+  color: var(--text);
+  background: var(--steel-deep);
+}
+
+.about-grid {
+  display: grid;
+  gap: calc(var(--space) * 1.5);
+}
+
+.about-lead {
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 3.9vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.about-lead .accent {
+  color: var(--red-soft);
+}
+
+.about-body {
+  max-width: 58ch;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--steel-soft);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--space) * 1.25) var(--space);
+  padding-top: var(--space);
+  border-top: 1px solid rgb(245 241 234 / 0.18);
+}
+
+.about-fact dt {
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--steel-soft);
+}
+
+.about-fact-big {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(3.25rem, 6vw, 6rem);
+  line-height: 0.9;
+}
+
+.about-fact-note {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--steel-soft);
+}
+
+/* The figure stands on the bottom edge of the scene, in front of a slab. */
+.about-figure {
+  position: relative;
+  order: 5;
+  justify-self: center;
+  width: min(84vw, 23rem);
+  margin-top: calc(var(--space) * 1.5);
+  isolation: isolate;
+}
+
+.about-slab {
+  position: absolute;
+  z-index: -1;
+  top: 9%;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  background: var(--red);
+}
+
+.about-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Desktop: one screen. The text is centred on the left; the figure
+   stands on the bottom edge on the right, as tall as the screen allows. */
+@media (min-width: 64rem) {
+  .about {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 5rem var(--gutter) 4rem;
+  }
+
+  .about-grid {
+    width: 100%;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space);
+    row-gap: calc(var(--space) * 1.6);
+    align-items: start;
+  }
+
+  .about-lead {
+    grid-column: 1 / span 7;
+    font-size: clamp(2rem, 3.4vw, 3.75rem);
+  }
+
+  .about-body {
+    grid-column: 1 / span 6;
+  }
+
+  .about-facts {
+    grid-column: 1 / span 7;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .about-fact-big {
+    font-size: clamp(3rem, 4.6vw, 5.25rem);
+  }
+
+  .about-figure {
+    position: absolute;
+    right: calc(var(--gutter) + 2vw);
+    bottom: 0;
+    width: auto;
+    height: calc(100svh - 4.5rem);
+    margin: 0;
+    aspect-ratio: 500 / 985;
+  }
+
+  .about-figure-img {
+    width: auto;
+    height: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Frame counter in the corner (SceneHud.tsx), desktop only
+   ------------------------------------------------------------------------ */
+
+/* Top right: the bottom edge is where buttons and details live. */
+.hud {
+  position: fixed;
+  z-index: 35;
+  top: 1rem;
+  right: var(--gutter);
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  background: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+@media (min-width: 64rem) {
+  .hud {
+    top: 1.25rem;
+    padding: 0.4rem 0.65rem;
+  }
+}
+
+.hud.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+html[data-intro="play"] .hud {
+  display: none;
+}
+
+.hud-count {
+  color: var(--steel);
+}

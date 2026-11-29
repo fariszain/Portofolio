@@ -10,6 +10,8 @@ export const MEDIA = {
   /** Fine pointer and motion allowed. */
   pointerMotion:
     "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  /** Touch screen and motion allowed. */
+  touchMotion: "(pointer: coarse) and (prefers-reduced-motion: no-preference)",
 } as const;
 
 export const EASE = {

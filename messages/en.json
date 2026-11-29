@@ -7,62 +7,289 @@
     "top": "Back to top",
     "language": "Language"
   },
+  "scene": {
+    "word": "Scene",
+    "bridge": "Transition"
+  },
   "hero": {
     "name": "Faris Zain",
     "tagline": "Full-stack web developer. ML when it's needed.",
-    "location": "Banda Aceh, Indonesia",
+    "credits": [
+      "A portfolio by Faris Zain",
+      "2026 / Banda Aceh"
+    ],
     "scroll": "Scroll",
     "roles": [
       "Full-stack",
       "Web",
       "ML",
       "Informatics"
-    ]
+    ],
+    "cta": "View work",
+    "prologue": {
+      "mark": "Prologue",
+      "skip": "Click or press any key to skip",
+      "skipTouch": "Tap to skip"
+    }
+  },
+  "bridge": {
+    "line": "From the first sketch to the live server, I build the *whole* web product."
   },
   "about": {
     "label": "About",
     "portraitAlt": "Portrait of Faris Zain As-Shadiq",
-    "lead": "I'm an Informatics undergraduate at Universitas Syiah Kuala who builds full-stack web applications with Next.js, TypeScript and Python.",
+    "lead": "I'm an Informatics undergraduate at Universitas Syiah Kuala who builds *full-stack* web applications with Next.js, TypeScript and Python.",
     "body": "So far: a CSIRT website delivered to Badan Pengelola Migas Aceh, a WebGIS module inside the university's disaster-response portal, and MosqRisk, a dengue early-warning platform that is live. Machine learning comes in when the product needs it, not before.",
     "facts": [
       {
         "term": "Degree",
-        "value": "Bachelor of Informatics"
+        "value": "S1",
+        "note": "Bachelor of Informatics, USK"
       },
       {
         "term": "GPA",
-        "value": "3.56 / 4.00"
+        "value": "3.56",
+        "note": "out of 4.00"
       },
       {
         "term": "Graduating",
-        "value": "May 2027 (expected)"
+        "value": "2027",
+        "note": "May, expected"
       },
       {
         "term": "Based in",
-        "value": "Banda Aceh, Indonesia"
+        "value": "Aceh",
+        "note": "Banda Aceh, Indonesia"
+      }
+    ],
+    "standingAlt": "Faris Zain As-Shadiq standing in a black suit, hands in his pockets"
+  },
+  "work": {
+    "label": "Work",
+    "role": "Role",
+    "notPublic": "Not public yet",
+    "links": {
+      "demo": "Live demo",
+      "repo": "Repository",
+      "teamRepo": "Team repository"
+    },
+    "projects": {
+      "mosqrisk": {
+        "name": "MosqRisk Analytics",
+        "kicker": "Dengue early-warning platform / PWA",
+        "role": "CTO and the only IT member of a multidisciplinary team (PATCHMOS)",
+        "points": [
+          "Handled all of the technical development, alone.",
+          "A dengue risk index built from BMKG weather data (temperature, humidity, rainfall) and reports from residents.",
+          "Released as a Progressive Web App on Next.js."
+        ],
+        "alt": "MosqRisk Analytics homepage"
+      },
+      "phom": {
+        "name": "PHOM",
+        "kicker": "AI thesis-defence simulator",
+        "role": "Frontend Developer, in a team",
+        "points": [
+          "Built the interface for practising a thesis defence with an AI examiner.",
+          "Retrieval-augmented generation (RAG) already works.",
+          "No users yet: it has not been launched."
+        ],
+        "alt": "PHOM homepage"
+      },
+      "smartinsect": {
+        "name": "SmartInsect",
+        "kicker": "AI insect identifier / team project, Jun 2026",
+        "role": "Next.js interface, inference service and Gemini integration",
+        "points": [
+          "Web interface for a 118-class insect classifier (PyTorch, EfficientNet-B3).",
+          "Inference service, plus Gemini for the encyclopedia-style description.",
+          "The model itself was designed and trained within the team."
+        ],
+        "alt": "SmartInsect upload screen"
+      },
+      "csirt": {
+        "name": "CSIRT BPMA",
+        "kicker": "Case study / internship (KKP), Jul - Aug 2026",
+        "role": "Frontend and backend developer (Next.js)",
+        "points": [
+          "Designed and built a Computer Security Incident Response Team website for Badan Pengelola Migas Aceh, from scratch.",
+          "Built in the first month of the internship, in the MSTI division, and handed over to BPMA, which will publish it.",
+          "The ML and data parts were done by a teammate."
+        ],
+        "alt": "Homepage of the CSIRT BPMA website, case study image"
+      }
+    }
+  },
+  "awards": {
+    "label": "Achievements",
+    "title": "Recognition",
+    "showPhoto": "Show photo",
+    "hidePhoto": "Hide photo",
+    "items": [
+      {
+        "title": "3rd Place",
+        "category": "Entrepreneurial Research",
+        "event": "The 12th UTU Awards International, Universitas Teuku Umar",
+        "date": "Sep 2026",
+        "note": "Team of 3, PATCHMOS",
+        "alt": "Faris holding the third-place board at The 12th UTU Awards International",
+        "rank": "3rd"
+      },
+      {
+        "title": "17th of 339 teams",
+        "category": "Data Analytics Competition (DAC) Find IT! 2026",
+        "event": "Preliminary round, on Kaggle",
+        "date": "2026",
+        "note": "",
+        "alt": "",
+        "rank": "17/339"
+      },
+      {
+        "title": "1st Place",
+        "category": "UI/UX Competition",
+        "event": "Fasilkom Fest 2025, UPN \"Veteran\" Jawa Timur",
+        "date": "Nov 2025",
+        "note": "",
+        "alt": "Team Sirkular, first place in the Fasilkom Fest 2025 UI/UX competition",
+        "rank": "1st"
+      },
+      {
+        "title": "Top 10 Finalist",
+        "category": "Big Data Analytics Competition",
+        "event": "Pekan Ilmiah Akuntansi XXVIII, FEB USK",
+        "date": "Oct 2025",
+        "note": "",
+        "alt": "",
+        "rank": "Top 10"
       }
     ]
   },
-  "process": {
-    "label": "Process",
-    "title": "How I work",
-    "steps": [
+  "journey": {
+    "label": "Journey",
+    "title": "Journey",
+    "now": "now",
+    "items": [
       {
-        "title": "Research",
-        "text": "Start with the problem: who uses it, what data exists, and what has to work first."
+        "period": "Aug 2023 - May 2027",
+        "role": "Bachelor of Informatics",
+        "org": "Universitas Syiah Kuala",
+        "detail": "GPA 3.56 / 4.00. Graduation expected in May 2027.",
+        "alt": "Faris in the green Universitas Syiah Kuala jacket",
+        "mark": "USK"
       },
       {
-        "title": "Design",
-        "text": "Flows and interface in Figma, then the data structure and API, before any code."
+        "period": "Aug - Dec 2025",
+        "role": "Lab Assistant",
+        "org": "Numerical Computation Laboratory",
+        "detail": "",
+        "alt": "",
+        "mark": "LAB"
       },
       {
-        "title": "Build",
-        "text": "Frontend and backend together, in small pieces that can be tried right away."
+        "period": "Dec 2025 - Jan 2026",
+        "role": "WebGIS Developer",
+        "org": "KKN Tematik, SATGAS USK",
+        "detail": "Geotagging module for the SATGAS USK disaster-response portal.",
+        "alt": "",
+        "mark": "KKN"
       },
       {
-        "title": "Ship",
-        "text": "Deploy early, show progress regularly, and fix what the feedback finds."
+        "period": "Jan 2026 - now",
+        "role": "Computer Vision Researcher",
+        "org": "PKM-KC",
+        "detail": "CNN model that classifies atopic dermatitis lesions.",
+        "alt": "",
+        "mark": "PKM"
+      },
+      {
+        "period": "Mar 2026 - now",
+        "role": "Head of Branding Division",
+        "org": "HMIF USK",
+        "detail": "Also a member of PDD, INFEST USK XII (2026).",
+        "alt": "",
+        "mark": "HMIF"
+      },
+      {
+        "period": "Jul - Aug 2026",
+        "role": "Frontend & Backend Developer",
+        "org": "Badan Pengelola Migas Aceh (KKP)",
+        "detail": "The CSIRT website, built from scratch.",
+        "alt": "The CSIRT BPMA website",
+        "mark": "BPMA"
+      },
+      {
+        "period": "",
+        "role": "Team PATCHMOS",
+        "org": "MosqRisk Analytics",
+        "detail": "",
+        "alt": "Team PATCHMOS together",
+        "mark": "PATCHMOS"
       }
     ]
+  },
+  "toolbox": {
+    "label": "Toolbox",
+    "title": "Toolbox",
+    "groups": [
+      {
+        "name": "Frontend",
+        "items": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Figma (UI/UX)"
+        ]
+      },
+      {
+        "name": "Backend & data",
+        "items": [
+          "Python",
+          "FastAPI",
+          "Supabase",
+          "PostgreSQL",
+          "SQL",
+          "Prisma ORM",
+          "Laravel"
+        ]
+      },
+      {
+        "name": "Integration & deployment",
+        "items": [
+          "Vercel",
+          "Midtrans",
+          "Google OAuth",
+          "PWA",
+          "WebGIS"
+        ]
+      },
+      {
+        "name": "Applied ML",
+        "items": [
+          "PyTorch",
+          "OpenCV",
+          "Gemini API"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's build the *next* one.",
+    "emailCta": "Email me",
+    "cv": {
+      "web": "Download CV (Web)",
+      "ml": "Download CV (ML)"
+    },
+    "credits": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "location": "Banda Aceh, Indonesia",
+    "needsJs": "shown with JavaScript"
+  },
+  "footer": {
+    "rights": "Faris Zain As-Shadiq"
   }
 }

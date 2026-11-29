@@ -1,0 +1,498 @@
+/* ---------------------------------------------------------------------------
+   04 Work: one scene per project. The device sits large in the middle,
+   the name on the left, the role on the right, the details along the
+   bottom. Scenes alternate red light and steel light.
+   ------------------------------------------------------------------------ */
+
+.work {
+  position: relative;
+  background: var(--bg);
+}
+
+.tone-red {
+  --scene-bg: radial-gradient(
+    110% 95% at 50% 40%,
+    #4a0b13 0%,
+    #2e080d 30%,
+    #18060a 58%,
+    #0a0a0a 100%
+  );
+  --scene-soft: var(--blood-soft);
+  --scene-accent: var(--red-soft);
+}
+
+.tone-steel {
+  --scene-bg: radial-gradient(
+    110% 95% at 50% 40%,
+    #26343e 0%,
+    #19232a 32%,
+    #11171b 60%,
+    #0a0c0e 100%
+  );
+  --scene-soft: var(--steel-soft);
+  --scene-accent: var(--steel);
+}
+
+.work-scene {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--text);
+  background: var(--scene-bg);
+}
+
+/* The project number, huge and faint, behind everything in its scene. */
+.work-bgnum {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  font-size: min(42vw, 72svh);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(159 179 194 / 0.16);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.work-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: 1.5rem var(--gutter) 2rem;
+}
+
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--scene-soft);
+}
+
+.work-count {
+  font-size: 1.125rem;
+  color: var(--steel);
+}
+
+.work-stage {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  gap: 1.5rem;
+}
+
+.work-kicker {
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  color: var(--scene-soft);
+}
+
+.work-name {
+  margin-top: 0.5rem;
+  font-size: clamp(2.6rem, 5vw, 5.5rem);
+  line-height: 0.92;
+}
+
+.work-role {
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.work-role-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--scene-soft);
+}
+
+.work-foot {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(245 241 234 / 0.14);
+}
+
+.work-points {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--scene-soft);
+}
+
+.work-points li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.work-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--scene-accent);
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Same fill-from-the-bottom as every call to action on the site. */
+.work-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  isolation: isolate;
+  transition: color 0.35s;
+}
+
+.work-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--text);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-link:hover,
+.work-link:focus-visible {
+  color: var(--ink);
+}
+
+.work-link:hover::before,
+.work-link:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.work-note {
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  border: 1px dashed currentColor;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+}
+
+/* Devices, drawn in CSS, seen from the front. Each project has its own. */
+.device-tilt {
+  will-change: transform;
+}
+
+.device-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #000;
+}
+
+.device-img,
+.device-zoom {
+  position: absolute;
+  inset: 0;
+}
+
+.device-screen-wrap {
+  position: relative;
+}
+
+/* PHOM: the rest of the screen dims while one detail lifts out of it. */
+.device-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 10 10 / 0.62);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.device-detail {
+  position: absolute;
+  z-index: 2;
+  border-radius: 8px;
+  outline: 1px solid rgb(245 241 234 / 0.35);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform-origin: 30% 50%;
+  pointer-events: none;
+}
+
+.device-img {
+  transform-origin: 50% 20%;
+  will-change: transform;
+}
+
+/* Laptop: the lid (screen) sits on a thin base and opens on entrance. */
+.device-lid {
+  transform-origin: 50% 100%;
+}
+
+.device-laptop .device-screen {
+  border: clamp(6px, 0.8vw, 12px) solid #101010;
+  border-bottom-width: clamp(10px, 1.2vw, 16px);
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: 0 50px 80px -30px rgb(0 0 0 / 0.85);
+}
+
+.device-base {
+  position: relative;
+  height: clamp(10px, 1.1vw, 16px);
+  margin: 0 -6%;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(#3b3b3b, #151515);
+}
+
+.device-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 45%;
+  border-radius: 0 0 8px 8px;
+  background: #0c0c0c;
+  transform: translateX(-50%);
+}
+
+/* Browser window: a title bar with an address pill. */
+.device-window {
+  border: 1px solid rgb(245 241 234 / 0.16);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 50px 80px -30px rgb(0 0 0 / 0.85);
+}
+
+.device-window .device-screen {
+  border-radius: 0 0 9px 9px;
+}
+
+.device-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.device-bar span {
+  width: 34%;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: rgb(245 241 234 / 0.1);
+}
+
+/* Monitor: a thick bezel on a stand, a little narrower than the others. */
+.device-monitor {
+  width: 86%;
+  margin-inline: auto;
+}
+
+.device-monitor .device-screen {
+  border: clamp(8px, 0.9vw, 14px) solid #101010;
+  border-radius: 12px;
+  box-shadow: 0 50px 80px -30px rgb(0 0 0 / 0.85);
+}
+
+.device-stand {
+  width: 14%;
+  height: clamp(26px, 3.6vw, 52px);
+  margin: 0 auto;
+  background: linear-gradient(90deg, #1a1a1a, #2d2d2d 50%, #1a1a1a);
+  clip-path: polygon(28% 0, 72% 0, 84% 100%, 16% 100%);
+}
+
+.device-foot {
+  width: 32%;
+  height: 8px;
+  margin: 0 auto;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(#2d2d2d, #151515);
+}
+
+/* The scan line: a red edge with a faint trail above it. */
+.device-scan {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 72%,
+    rgb(225 29 46 / 0.16) 96%,
+    var(--red) 99.4%,
+    transparent 100%
+  );
+}
+
+/* Tablet: rounded body with an even bezel. */
+.device-tablet {
+  width: 90%;
+  margin-inline: auto;
+}
+
+.device-tablet .device-screen {
+  aspect-ratio: 16 / 11;
+  border: clamp(10px, 1.3vw, 18px) solid #0e0e0e;
+  border-radius: clamp(18px, 2vw, 28px);
+  box-shadow:
+    0 0 0 1px rgb(245 241 234 / 0.08),
+    0 50px 80px -30px rgb(0 0 0 / 0.85);
+}
+
+@media (min-width: 64rem) {
+  .work-inner {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: 1.5rem var(--gutter) 1.75rem;
+  }
+
+  .work-stage {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    align-items: center;
+    column-gap: calc(var(--space) * 1.25);
+  }
+
+  /* Never taller than the room between the head and the details. */
+  .work-visual {
+    justify-self: center;
+    width: min(100%, calc((100svh - 22rem) * 1.45));
+  }
+
+  .work-role {
+    justify-self: end;
+    max-width: 22ch;
+    text-align: right;
+  }
+
+  .work-foot {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    align-items: start;
+    column-gap: var(--space);
+  }
+
+  .work-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space);
+  }
+
+  .work-links {
+    justify-content: flex-end;
+  }
+}
+
+/* Pinned: the scenes are stacked in one frame; the camera dives through
+   each screen into the next. A red thread at the top shows the progress. */
+.work-thread {
+  display: none;
+}
+
+@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .work-track {
+    height: 400svh;
+  }
+
+  .work-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .work-reel {
+    position: relative;
+    height: 100%;
+  }
+
+  .work-scene {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+
+  .work-inner {
+    height: 100%;
+    min-height: 0;
+    will-change: transform;
+  }
+
+  /* Once the 3D laptop has loaded it takes the device's place. */
+  .work.has-stage .work-visual {
+    visibility: hidden;
+  }
+
+  .work-thread {
+    position: absolute;
+    z-index: 3;
+    top: 4.4rem;
+    right: 12.5%;
+    left: 12.5%;
+    display: block;
+    height: 1px;
+    background: rgb(245 241 234 / 0.14);
+    pointer-events: none;
+  }
+
+  .work-thread-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .work-node {
+    position: absolute;
+    top: 0;
+    padding-top: 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: rgb(245 241 234 / 0.55);
+    transform: translateX(-50%);
+    transition: color 0.3s ease;
+  }
+
+  .work-node::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--steel);
+    border-radius: 50%;
+    background: var(--bg);
+    transform: translateX(-50%);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .work-node.is-on {
+    color: var(--text);
+  }
+
+  .work-node.is-on::before {
+    border-color: var(--red);
+    background: var(--red);
+  }
+}

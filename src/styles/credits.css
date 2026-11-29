@@ -1,0 +1,273 @@
+/* ---------------------------------------------------------------------------
+   Closing scene: the curtain comes down. A red velvet curtain (WebGL) with
+   one line and one large call to action, then every way to get in touch.
+   ------------------------------------------------------------------------ */
+
+.credits {
+  position: relative;
+  background: var(--bg);
+}
+
+.credits-block {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--red);
+  isolation: isolate;
+}
+
+.curtain-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.credits-block-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--space) * 2);
+  min-height: 100svh;
+  padding: var(--scene-y) var(--gutter);
+  text-align: center;
+  pointer-events: none;
+}
+
+.credits-block-content > * {
+  pointer-events: auto;
+}
+
+/* Large type only on red: cream on red is 4.2:1, fine above 24 px. No text
+   shadow: the line masks of the reveal clip it into dark boxes. */
+.credits-title {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 10vw, 10.5rem);
+  line-height: 0.88;
+  color: var(--text);
+}
+
+.credits-title .accent {
+  color: var(--ink);
+}
+
+/* One large call to action: a black block that fills with cream from the
+   bottom on hover or focus. */
+.cta-big {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: clamp(4.5rem, 9vw, 7.5rem);
+  padding: 0 clamp(1.75rem, 4vw, 3.5rem);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--ink);
+  box-shadow: 0 30px 60px -25px rgb(20 0 4 / 0.7);
+  isolation: isolate;
+  transition: color 0.35s;
+}
+
+.cta-big::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--text);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-big:hover,
+.cta-big:focus-visible {
+  color: var(--ink);
+}
+
+.cta-big:hover::before,
+.cta-big:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.cta-big-arrow {
+  display: inline-block;
+  color: var(--red);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-big:hover .cta-big-arrow,
+.cta-big:focus-visible .cta-big-arrow {
+  transform: translateX(0.25em);
+}
+
+/* The panel under the curtain: small and quiet, the curtain is the moment. */
+.credits-panel {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.5rem var(--gutter) 1.25rem;
+}
+
+/* Channels: four small columns, label over value. */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem var(--space);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label label"
+    "value arrow";
+  align-items: baseline;
+  gap: 0.3rem 0.4rem;
+  padding: 0.25rem 0;
+}
+
+.channel-label {
+  grid-area: label;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--steel);
+}
+
+.channel-value {
+  grid-area: value;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgb(245 241 234 / 0.25);
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+
+.channel-arrow {
+  grid-area: arrow;
+  font-size: 0.95rem;
+  color: var(--steel);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s;
+}
+
+.channel:hover .channel-value,
+.channel:focus-visible .channel-value {
+  color: var(--red-soft);
+  text-decoration-color: currentColor;
+}
+
+.channel:hover .channel-arrow,
+.channel:focus-visible .channel-arrow {
+  color: var(--red-soft);
+  transform: translate(0.15em, -0.15em);
+}
+
+/* CVs: two small buttons that fill red from the bottom. */
+.cv-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cv-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  isolation: isolate;
+  transition: border-color 0.3s;
+}
+
+.cv-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-card:hover,
+.cv-card:focus-visible {
+  border-color: var(--red);
+}
+
+.cv-card:hover::before,
+.cv-card:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.cv-card-kind {
+  display: none;
+}
+
+.cv-card-title {
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.cv-card-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cv-card:hover .cv-card-arrow,
+.cv-card:focus-visible .cv-card-arrow {
+  transform: translateY(0.15em);
+}
+
+@media (min-width: 64rem) {
+  .credits-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: calc(var(--space) * 2);
+  }
+
+  .channels {
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: start;
+    column-gap: calc(var(--space) * 2);
+  }
+
+  .credits-foot {
+    grid-column: 1 / -1;
+  }
+}
+
+.credits-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+.credits-top {
+  padding: 0.5rem 0;
+}
+
+.credits-top:hover,
+.credits-top:focus-visible {
+  color: var(--text);
+}

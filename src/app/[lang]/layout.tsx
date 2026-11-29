@@ -33,11 +33,14 @@ const plexMono = IBM_Plex_Mono({
 
 /**
  * Runs before first paint. Marks the document so CSS can hold the hero in
- * its title-card state when the intro is about to play: first visit of the
- * session and no reduced-motion preference. Keep the key in sync with
- * INTRO_KEY in `components/sections/Hero.tsx`.
+ * the dark while the prologue is about to play. In production that is the
+ * first visit of a session; in development it is every full page load, so
+ * the prologue is easy to review. Never with reduced motion. Keep the key
+ * and the rule in sync with `components/sections/Hero.tsx`.
  */
-const introScript = `(function(){try{if(!sessionStorage.getItem("fz-intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
+const introCondition =
+  process.env.NODE_ENV === "development" ? "" : '!sessionStorage.getItem("fz-intro-seen")&&';
+const introScript = `(function(){try{if(${introCondition}!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-intro","play")}catch(e){}})()`;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -60,6 +63,15 @@ export async function generateMetadata({
     metadataBase: new URL(site.url),
     title: dict.meta.title,
     description: dict.meta.description,
+    openGraph: {
+      type: "website",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      url: `/${lang}`,
+      siteName: site.name,
+      locale: lang === "id" ? "id_ID" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
     alternates: {
       canonical: `/${lang}`,
       languages: {

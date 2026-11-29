@@ -1,6 +1,13 @@
 @import "tailwindcss";
+@import "../styles/scenes.css";
+@import "../styles/work.css";
+@import "../styles/awards-journey.css";
+@import "../styles/credits.css";
+/* dev: next dev only re-reads the imports above when this file's text changes. rev 32 */
 
-/* Palette A: cinema red on black. Red is an accent, never a text block. */
+/* Palette A: cinema red on black, with cream for the light scenes
+   (see references/PALET.md for the ratios).
+   Red is an accent and a moment, never a text block. */
 :root {
   --bg: #0a0a0a;
   --surface: #141414;
@@ -9,9 +16,20 @@
   --muted: #9b9b9b;
   --red: #e11d2e;
   --maroon: #7a0f1b;
+  /* Deep red-black: depth behind the figure, never a surface colour. */
+  --blood: #3a0a10;
+  /* Companion: cold steel against the warm red. Labels, frame numbers,
+     thin rules (9.1:1 on --bg), and one Work scene background. */
+  --steel: #9fb3c2;
+  --steel-deep: #141b20;
+  /* The light scene (About) and dark text on it. */
+  --cream: #f5f1ea;
+  --ink: #0a0a0a;
   /* Lighter red for small text only: --red on --bg is 4.2:1, below WCAG AA.
      This tint is 6.1:1. Large type, rules and fills keep --red. */
   --red-soft: #ff4d5a;
+  /* Light grey for supporting text: 11:1 on --bg. */
+  --soft: #c9c4bc;
 
   --gutter: 1.5rem;
   /* Vertical breathing room between sections. */
@@ -34,7 +52,12 @@
   --color-muted: var(--muted);
   --color-red: var(--red);
   --color-red-soft: var(--red-soft);
+  --color-soft: var(--soft);
   --color-maroon: var(--maroon);
+  --color-blood: var(--blood);
+  --color-steel: var(--steel);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
 
   --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
@@ -43,6 +66,13 @@
 
 html {
   background: var(--bg);
+  /* Browser surfaces carry the design too. */
+  scrollbar-color: var(--maroon) var(--bg);
+  caret-color: var(--red);
+}
+
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
 }
 
 body {
@@ -71,9 +101,17 @@ body {
   margin: -0.1em 0 -0.14em;
 }
 
+/* No permanent will-change: one layer per word costs more than it saves.
+   GSAP promotes each unit only while it moves. */
 .reveal-unit {
   display: inline-block;
-  will-change: transform;
+}
+
+/* Body copy: no single word stranded on the last line. */
+p,
+dd,
+li {
+  text-wrap: pretty;
 }
 
 /* ---------------------------------------------------------------------------
@@ -99,50 +137,102 @@ body::before {
 
 /* Vignette: the frame darkens toward its corners. */
 body::after {
-  background: radial-gradient(125% 90% at 50% 42%, transparent 52%, rgb(0 0 0 / 0.55) 100%);
+  background: radial-gradient(130% 95% at 50% 42%, transparent 60%, rgb(0 0 0 / 0.38) 100%);
 }
 
 /* ---------------------------------------------------------------------------
-   Hero title card
+   Hero: "Monolit" title card
+   Three layers on one centre axis: a tall red slab at the back, the name in
+   the middle (one word on each side of the slab), the cutout figure in
+   front, standing on the bottom edge.
    ------------------------------------------------------------------------ */
 
-/* Dim red glow behind the portrait. */
-.hero {
-  background: radial-gradient(70% 46% at 78% 58%, rgb(122 15 27 / 0.42), transparent 72%);
+/* The track is taller than the screen; the pin inside it is sticky, so the
+   hero holds still for the extra distance while the slab grows into a full
+   red screen. Without motion (or with reduced motion) it is one plain screen. */
+/* The hero sits above the bridge scene, which waits underneath it (see
+   .bridge in scenes.css): when the hero slides away it uncovers the
+   bridge's sentence, so the red never stands empty. */
+.hero-track {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
 }
 
-@media (min-width: 64rem) {
-  .hero {
-    background: radial-gradient(44% 64% at 70% 56%, rgb(122 15 27 / 0.46), transparent 72%);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: 160svh;
   }
 }
 
-.hero-stage {
-  container-type: inline-size;
+/* Touch screens hold for less: 0.4 of a screen instead of 0.6, so the
+   pause never feels like the page is stuck under a thumb. */
+@media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+  .hero-track {
+    height: 140svh;
+  }
 }
 
-/* The font size here is the size of the name. The name and the portrait
-   are both measured in these ems, so they overlap by the same amount on
-   every screen. "FARIS", the wider line, is 1.93em wide in Anton; change
-   the numbers below if the name or the display font changes.
-   Phones: the name fills the column and the portrait hangs from it.
-   Desktop: name on the left, portrait in front of its right edge. */
-.hero-composition {
-  position: relative;
+/* The font size here is the size of the name. Every layer is placed in
+   these ems, so the composition keeps its proportions on any screen.
+   In Anton, "FARIS" is 1.93em wide and "ZAIN" 1.74em. */
+.hero-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
   isolation: isolate;
-  font-size: min(50.5cqw, 34svh);
+  font-size: min(42.5vw, 22svh);
+  background:
+    radial-gradient(60% 50% at 70% 70%, rgb(122 15 27 / 0.4), transparent 72%),
+    var(--bg);
 }
 
-.hero-location {
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
+/* Dim red light low behind the figure, so the black shoulders read against
+   the black frame. Wider than the slab, and below the name. */
+.hero-glow {
+  position: absolute;
+  z-index: 0;
+  right: -0.4em;
+  bottom: 0;
+  width: 2.4em;
+  height: 1.15em;
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    rgb(122 15 27 / 0.95),
+    rgb(58 10 16 / 0.7) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
-/* Middle layer: in front of the red block, behind the cutout figure. */
+/* Back layer: the red slab. The wrapper takes the intro and the pointer
+   shift; the slab itself is scaled by the scroll. */
+.hero-slab-wrap {
+  position: absolute;
+  z-index: 0;
+  right: var(--gutter);
+  bottom: 0;
+  width: 0.86em;
+  height: calc(100svh - 4rem - 1.9em);
+  transform-origin: 50% 100%;
+}
+
+.hero-slab {
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* Middle layer: one <h1>, one word per span. */
 .hero-name {
-  position: relative;
+  position: absolute;
   z-index: 1;
+  top: 4rem;
+  right: var(--gutter);
+  left: var(--gutter);
   font-size: 1em;
   line-height: 0.92;
   letter-spacing: 0;
@@ -157,18 +247,15 @@ body::after {
   --lo: 0;
 }
 
-/* One word per line. --ox/--oy say where each line starts inside the name,
-   so both lines can share one light position. */
+/* --ox/--oy (set from Hero.tsx) say where each word starts inside the
+   name, so both words can share one light position. */
 .hero-name > span {
   position: relative;
   display: block;
   width: fit-content;
+  will-change: transform;
   --ox: 0px;
   --oy: 0px;
-}
-
-.hero-name > span:last-child {
-  --oy: 0.92em;
 }
 
 /* A red copy of each word, visible only inside the light. It is generated
@@ -193,60 +280,315 @@ body::after {
   );
 }
 
-/* Phones: the portrait hangs from the right, tucked under the second line. */
-.hero-portrait {
-  position: relative;
-  width: 1.3em;
-  margin-top: -0.42em;
-  margin-left: auto;
-}
-
-/* Layer 2 of 3: the cutout figure stands in front of the name. */
-.hero-portrait .portrait-figure {
+/* Front layer: the cutout. Three nested boxes so scroll, pointer and intro
+   each move their own element and never fight over one transform. */
+.hero-figure {
+  position: absolute;
   z-index: 2;
+  right: -1.5rem;
+  bottom: 0;
+  width: 1.63em;
+  pointer-events: none;
+  /* Scroll scales it from the floor, so its flat bottom cut never shows. */
+  transform-origin: 50% 100%;
 }
 
-/* Desktop: the portrait sits against the right edge, and the second line
-   is pushed right until its last letter runs across the red block. The
-   location moves into the pocket that opens under the first line. */
-@media (min-width: 64rem) {
-  .hero-composition {
-    font-size: min(30cqw, 37svh);
+/* The cutout's left arm ends in a straight cut. It sits over black, and
+   this fade lets it dissolve instead of showing an edge. */
+.hero-figure img {
+  -webkit-mask-image: linear-gradient(to right, transparent 1%, #000 9%);
+  mask-image: linear-gradient(to right, transparent 1%, #000 9%);
+}
+
+/* Copy: location, tagline, call to action. One column on phones. */
+.hero-copy {
+  position: absolute;
+  z-index: 3;
+  top: calc(4rem + 1.84em + 1rem);
+  left: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 10rem;
+}
+
+/* Phones: what matters first sits highest, clear of the figure's head. */
+@media (max-width: 63.99rem) {
+  .hero-tagline {
+    order: 1;
   }
 
-  /* 50% is where the second line starts, as the name is two equal lines. */
-  .hero-location {
-    position: absolute;
-    top: calc(50% + 1.5rem);
-    left: 0;
-    margin: 0;
+  .hero-action {
+    order: 2;
   }
 
-  .hero-name > span:last-child {
-    margin-left: calc(100cqw - 2.9em);
-    --ox: calc(100cqw - 2.9em);
-  }
-
-  .hero-portrait {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 1.63em;
-    margin: 0;
+  .hero-credits {
+    order: 3;
+    margin-top: 0.5rem;
   }
 }
 
-/* Intro start state. `data-intro="play"` is set by an inline script before
-   first paint, so nothing flashes. If the script bundle never arrives, the
-   fail-safe animation shows everything after a few seconds anyway. */
-html[data-intro="play"] [data-intro-item] {
+/* Film-style credits, typed out after the prologue. */
+.hero-credits {
+  font-size: 1rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+}
+
+.hero-credit-line {
+  display: block;
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: var(--red);
   opacity: 0;
-  animation: intro-failsafe-fade 0.5s 3.5s forwards;
 }
 
-html[data-intro="play"] .hero-rule {
-  transform: scaleX(0);
-  animation: intro-failsafe-rule 0.5s 3.5s forwards;
+.hero-tagline {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* The copy block inherits the name's font size for its column width, so
+   the button wrapper resets it; otherwise its line box is name-sized. */
+.hero-action {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Call to action: fills with red from the bottom on hover or focus. */
+.hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  overflow: hidden;
+  border: 1px solid var(--text);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1;
+  isolation: isolate;
+}
+
+.hero-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cta:hover::before,
+.hero-cta:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.hero-counter,
+.hero-cue {
+  display: none;
+}
+
+/* Desktop: the centred, symmetric composition. Both words bite into the
+   slab, and the slab clearly towers over them. */
+@media (min-width: 64rem) {
+  .hero-pin {
+    font-size: min(21vw, 33svh);
+    background:
+      radial-gradient(40% 60% at 50% 62%, rgb(122 15 27 / 0.42), transparent 72%),
+      var(--bg);
+
+  }
+
+  .hero-glow {
+    right: auto;
+    left: calc(50% - 1.7em);
+    width: 3.4em;
+    height: 1.5em;
+  }
+
+  .hero-slab-wrap {
+    right: auto;
+    left: calc(50% - 0.625em);
+    width: 1.25em;
+    height: 91svh;
+  }
+
+  .hero-name {
+    top: 16.5svh;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hero-figure {
+    right: auto;
+    left: calc(50% - 0.78em);
+    width: 1.8em;
+  }
+
+  /* Tagline under the first word, location and button under the second. */
+  .hero-copy {
+    top: calc(16.5svh + 0.92em + 2.25rem);
+    right: var(--gutter);
+    display: grid;
+    /* Starts at the visible left edge of the second word, clear of the slab. */
+    grid-template-columns: minmax(0, 1fr) 1.6em;
+    grid-template-rows: auto auto;
+    gap: 1rem 0;
+    width: auto;
+  }
+
+  .hero-tagline {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    max-width: 16ch;
+    font-size: 2rem;
+    line-height: 1.12;
+  }
+
+  .hero-credits,
+  .hero-action {
+    grid-column: 2;
+  }
+
+  .hero-credits {
+    font-size: 1.0625rem;
+  }
+
+  .hero-counter {
+    position: absolute;
+    z-index: 3;
+    top: 1.5rem;
+    left: 50%;
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--soft);
+    transform: translateX(-50%);
+  }
+
+  .hero-cue {
+    position: absolute;
+    z-index: 3;
+    bottom: 2rem;
+    left: var(--gutter);
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Prologue: a dark cover with a projector spot cut out of it.
+   `data-intro="play"` is set by an inline script before first paint, so
+   nothing flashes. The cover is the only place where a mask is animated,
+   and only for these few seconds. If the script bundle never arrives, the
+   fail-safe animations lift the cover after a few seconds anyway.
+   ------------------------------------------------------------------------ */
+
+.prolog {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+
+  /* Spot centre and radius, driven from Hero.tsx. */
+  --sx: 50%;
+  --sy: 50%;
+  --sr: 0px;
+}
+
+.prolog-dark {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--sx) var(--sy),
+    transparent calc(var(--sr) * 0.5),
+    rgb(0 0 0 / 0.9) calc(var(--sr) * 0.82),
+    #000 var(--sr)
+  );
+  mask-image: radial-gradient(
+    circle at var(--sx) var(--sy),
+    transparent calc(var(--sr) * 0.5),
+    rgb(0 0 0 / 0.9) calc(var(--sr) * 0.82),
+    #000 var(--sr)
+  );
+}
+
+.prolog-mark,
+.prolog-skip {
+  position: absolute;
+  right: var(--gutter);
+  left: var(--gutter);
+  text-align: center;
+  color: var(--soft);
+}
+
+.prolog-mark {
+  top: 1.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+
+.prolog-skip {
+  bottom: 1.75rem;
+  font-size: 1rem;
+}
+
+.prolog-skip-mouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prolog-skip-mouse {
+    display: inline;
+  }
+
+  .prolog-skip-touch {
+    display: none;
+  }
+}
+
+html[data-intro="play"] .prolog {
+  display: block;
+  animation: intro-failsafe-hide 0.6s 6s forwards;
+}
+
+/* The pointer is the projector spot, so the arrow and the red dot rest. */
+html[data-intro="play"] body {
+  cursor: none;
+}
+
+html[data-intro="play"] .site-cursor {
+  display: none;
+}
+
+html[data-intro="play"] [data-intro-item],
+html[data-intro="play"] .hero-credits [data-char] {
+  opacity: 0;
+  animation: intro-failsafe-fade 0.5s 6s forwards;
+}
+
+html[data-intro="play"] .hero-slab-wrap {
+  transform: scaleY(0);
+  animation: intro-failsafe-rest 0.5s 6s forwards;
+}
+
+@keyframes intro-failsafe-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @keyframes intro-failsafe-fade {
@@ -255,9 +597,10 @@ html[data-intro="play"] .hero-rule {
   }
 }
 
-@keyframes intro-failsafe-rule {
+@keyframes intro-failsafe-rest {
   to {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -356,10 +699,3 @@ html[data-intro="play"] .hero-rule {
   }
 }
 
-/* ---------------------------------------------------------------------------
-   About
-   ------------------------------------------------------------------------ */
-
-.about {
-  background: radial-gradient(46% 42% at 0% 18%, rgb(122 15 27 / 0.22), transparent 70%);
-}

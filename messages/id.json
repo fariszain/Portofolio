@@ -7,62 +7,289 @@
     "top": "Kembali ke atas",
     "language": "Bahasa"
   },
+  "scene": {
+    "word": "Adegan",
+    "bridge": "Transisi"
+  },
   "hero": {
     "name": "Faris Zain",
     "tagline": "Full-stack web developer. ML ketika dibutuhkan.",
-    "location": "Banda Aceh, Indonesia",
+    "credits": [
+      "Portofolio oleh Faris Zain",
+      "2026 / Banda Aceh"
+    ],
     "scroll": "Gulir",
     "roles": [
       "Full-stack",
       "Web",
       "ML",
       "Informatika"
-    ]
+    ],
+    "cta": "Lihat karya",
+    "prologue": {
+      "mark": "Prolog",
+      "skip": "Klik atau tekan tombol apa pun untuk melewati",
+      "skipTouch": "Ketuk untuk melewati"
+    }
+  },
+  "bridge": {
+    "line": "Dari sketsa pertama sampai server yang live, saya membangun produk web *seutuhnya*."
   },
   "about": {
     "label": "Tentang",
     "portraitAlt": "Potret Faris Zain As-Shadiq",
-    "lead": "Saya mahasiswa S1 Informatika Universitas Syiah Kuala yang membangun aplikasi web full-stack dengan Next.js, TypeScript, dan Python.",
+    "lead": "Saya mahasiswa S1 Informatika Universitas Syiah Kuala yang membangun aplikasi web *full-stack* dengan Next.js, TypeScript, dan Python.",
     "body": "Sejauh ini: website CSIRT yang diserahkan ke Badan Pengelola Migas Aceh, modul WebGIS di portal tanggap bencana universitas, dan MosqRisk, platform peringatan dini DBD yang sudah live. Machine learning masuk ketika produknya membutuhkan, bukan sebelumnya.",
     "facts": [
       {
         "term": "Program",
-        "value": "S1 Informatika"
+        "value": "S1",
+        "note": "Informatika, USK"
       },
       {
         "term": "IPK",
-        "value": "3,56 / 4,00"
+        "value": "3,56",
+        "note": "dari 4,00"
       },
       {
         "term": "Lulus",
-        "value": "Mei 2027 (perkiraan)"
+        "value": "2027",
+        "note": "Mei, perkiraan"
       },
       {
         "term": "Lokasi",
-        "value": "Banda Aceh, Indonesia"
+        "value": "Aceh",
+        "note": "Banda Aceh, Indonesia"
+      }
+    ],
+    "standingAlt": "Faris Zain As-Shadiq berdiri mengenakan jas hitam, tangan di saku"
+  },
+  "work": {
+    "label": "Karya",
+    "role": "Peran",
+    "notPublic": "Belum publik",
+    "links": {
+      "demo": "Demo langsung",
+      "repo": "Repositori",
+      "teamRepo": "Repositori tim"
+    },
+    "projects": {
+      "mosqrisk": {
+        "name": "MosqRisk Analytics",
+        "kicker": "Platform peringatan dini DBD / PWA",
+        "role": "CTO dan satu-satunya anggota IT di tim multidisiplin (PATCHMOS)",
+        "points": [
+          "Mengerjakan seluruh pengembangan teknis seorang diri.",
+          "Indeks risiko DBD dari data cuaca BMKG (suhu, kelembapan, curah hujan) dan laporan warga.",
+          "Dirilis sebagai Progressive Web App berbasis Next.js."
+        ],
+        "alt": "Beranda MosqRisk Analytics"
+      },
+      "phom": {
+        "name": "PHOM",
+        "kicker": "Simulator sidang skripsi berbasis AI",
+        "role": "Frontend Developer, dalam tim",
+        "points": [
+          "Membangun antarmuka untuk berlatih sidang skripsi dengan penguji AI.",
+          "Fitur retrieval-augmented generation (RAG) sudah berjalan.",
+          "Belum ada pengguna: belum diluncurkan."
+        ],
+        "alt": "Beranda PHOM"
+      },
+      "smartinsect": {
+        "name": "SmartInsect",
+        "kicker": "Pengenal serangga berbasis AI / proyek tim, Jun 2026",
+        "role": "Antarmuka Next.js, layanan inferensi, dan integrasi Gemini",
+        "points": [
+          "Antarmuka web untuk pengklasifikasi serangga 118 kelas (PyTorch, EfficientNet-B3).",
+          "Layanan inferensi, ditambah Gemini untuk deskripsi bergaya ensiklopedia.",
+          "Modelnya dirancang dan dilatih di dalam tim."
+        ],
+        "alt": "Layar unggah SmartInsect"
+      },
+      "csirt": {
+        "name": "CSIRT BPMA",
+        "kicker": "Studi kasus / KKP, Jul - Agu 2026",
+        "role": "Frontend dan backend developer (Next.js)",
+        "points": [
+          "Merancang dan membangun website Computer Security Incident Response Team untuk Badan Pengelola Migas Aceh dari nol.",
+          "Dikerjakan di bulan pertama KKP, di Divisi MSTI, lalu diserahkan ke BPMA yang akan mempublikasikannya.",
+          "Bagian ML dan data dikerjakan rekan setim."
+        ],
+        "alt": "Beranda website CSIRT BPMA, gambar studi kasus"
+      }
+    }
+  },
+  "awards": {
+    "label": "Pencapaian",
+    "title": "Pencapaian",
+    "showPhoto": "Lihat foto",
+    "hidePhoto": "Tutup foto",
+    "items": [
+      {
+        "title": "Juara 3",
+        "category": "Entrepreneurial Research",
+        "event": "The 12th UTU Awards International, Universitas Teuku Umar",
+        "date": "Sep 2026",
+        "note": "Tim 3 orang, PATCHMOS",
+        "alt": "Faris memegang papan juara ketiga di The 12th UTU Awards International",
+        "rank": "Juara 3"
+      },
+      {
+        "title": "Peringkat 17 dari 339 tim",
+        "category": "Data Analytics Competition (DAC) Find IT! 2026",
+        "event": "Babak penyisihan, di Kaggle",
+        "date": "2026",
+        "note": "",
+        "alt": "",
+        "rank": "17/339"
+      },
+      {
+        "title": "Juara 1",
+        "category": "UI/UX Competition",
+        "event": "Fasilkom Fest 2025, UPN \"Veteran\" Jawa Timur",
+        "date": "Nov 2025",
+        "note": "",
+        "alt": "Tim Sirkular, juara 1 lomba UI/UX Fasilkom Fest 2025",
+        "rank": "Juara 1"
+      },
+      {
+        "title": "Top 10 Finalis",
+        "category": "Big Data Analytics Competition",
+        "event": "Pekan Ilmiah Akuntansi XXVIII, FEB USK",
+        "date": "Okt 2025",
+        "note": "",
+        "alt": "",
+        "rank": "Top 10"
       }
     ]
   },
-  "process": {
-    "label": "Proses",
-    "title": "Cara saya bekerja",
-    "steps": [
+  "journey": {
+    "label": "Perjalanan",
+    "title": "Perjalanan",
+    "now": "sekarang",
+    "items": [
       {
-        "title": "Riset",
-        "text": "Mulai dari masalahnya: siapa yang memakai, data apa yang ada, dan apa yang harus jalan lebih dulu."
+        "period": "Agu 2023 - Mei 2027",
+        "role": "S1 Informatika",
+        "org": "Universitas Syiah Kuala",
+        "detail": "IPK 3,56 / 4,00. Perkiraan lulus Mei 2027.",
+        "alt": "Faris mengenakan jas almamater hijau Universitas Syiah Kuala",
+        "mark": "USK"
       },
       {
-        "title": "Rancang",
-        "text": "Alur dan antarmuka di Figma, lalu struktur data dan API, sebelum menulis kode."
+        "period": "Agu - Des 2025",
+        "role": "Asisten Laboratorium",
+        "org": "Laboratorium Komputasi Numerik",
+        "detail": "",
+        "alt": "",
+        "mark": "LAB"
       },
       {
-        "title": "Bangun",
-        "text": "Frontend dan backend dikerjakan bersama, dalam potongan kecil yang bisa langsung dicoba."
+        "period": "Des 2025 - Jan 2026",
+        "role": "WebGIS Developer",
+        "org": "KKN Tematik, SATGAS USK",
+        "detail": "Modul geotagging untuk portal tanggap bencana SATGAS USK.",
+        "alt": "",
+        "mark": "KKN"
       },
       {
-        "title": "Rilis",
-        "text": "Deploy lebih awal, tunjukkan progres secara rutin, dan perbaiki dari masukan."
+        "period": "Jan 2026 - sekarang",
+        "role": "Peneliti Computer Vision",
+        "org": "PKM-KC",
+        "detail": "Model CNN untuk klasifikasi lesi dermatitis atopik.",
+        "alt": "",
+        "mark": "PKM"
+      },
+      {
+        "period": "Mar 2026 - sekarang",
+        "role": "Kepala Divisi Branding",
+        "org": "HMIF USK",
+        "detail": "Juga anggota PDD INFEST USK XII (2026).",
+        "alt": "",
+        "mark": "HMIF"
+      },
+      {
+        "period": "Jul - Agu 2026",
+        "role": "Frontend & Backend Developer",
+        "org": "Badan Pengelola Migas Aceh (KKP)",
+        "detail": "Website CSIRT, dibangun dari nol.",
+        "alt": "Website CSIRT BPMA",
+        "mark": "BPMA"
+      },
+      {
+        "period": "",
+        "role": "Tim PATCHMOS",
+        "org": "MosqRisk Analytics",
+        "detail": "",
+        "alt": "Tim PATCHMOS bersama",
+        "mark": "PATCHMOS"
       }
     ]
+  },
+  "toolbox": {
+    "label": "Toolbox",
+    "title": "Toolbox",
+    "groups": [
+      {
+        "name": "Frontend",
+        "items": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Figma (UI/UX)"
+        ]
+      },
+      {
+        "name": "Backend & data",
+        "items": [
+          "Python",
+          "FastAPI",
+          "Supabase",
+          "PostgreSQL",
+          "SQL",
+          "Prisma ORM",
+          "Laravel"
+        ]
+      },
+      {
+        "name": "Integrasi & deployment",
+        "items": [
+          "Vercel",
+          "Midtrans",
+          "Google OAuth",
+          "PWA",
+          "WebGIS"
+        ]
+      },
+      {
+        "name": "Applied ML",
+        "items": [
+          "PyTorch",
+          "OpenCV",
+          "Gemini API"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Mari bangun yang *berikutnya*.",
+    "emailCta": "Kirim email",
+    "cv": {
+      "web": "Unduh CV (Web)",
+      "ml": "Unduh CV (ML)"
+    },
+    "credits": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "location": "Banda Aceh, Indonesia",
+    "needsJs": "tampil dengan JavaScript"
+  },
+  "footer": {
+    "rights": "Faris Zain As-Shadiq"
   }
 }
